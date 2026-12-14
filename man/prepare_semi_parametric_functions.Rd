@@ -9,7 +9,8 @@ prepare_semi_parametric_functions(
   fast = TRUE,
   method = "MLE",
   cdf = NULL,
-  Qf = NULL
+  Qf = NULL,
+  p = 0.5
 )
 }
 \arguments{
@@ -22,6 +23,8 @@ prepare_semi_parametric_functions(
 \item{cdf}{A function containing the cumulative distribution function of the data or 'NULL' if this should be computed by the method.}
 
 \item{Qf}{A function with the quantile function of the data or 'NULL' if this function should be computed by the method.}
+
+\item{p}{A small probability indicating the proportion of data considered as extremes in the tails.}
 }
 \value{
 A list containing two functions:
@@ -36,7 +39,7 @@ This function return both the CDF and the quantile function of the data based on
 \examples{
 set.seed(28)
 data <- rnorm(100)  # Generate some normal data
-functions <- prepare_semi_parametric_functions(data, method='proflik')
+functions <- prepare_semi_parametric_functions(data, method='proflik', fast=T, p = 0.2)
 curve(functions$cdf(x), from = -4, to = 4, main = 'CDF')
 p <- functions$cdf(data)
 q <- functions$inverse_cdf(p)

@@ -12,7 +12,7 @@ llf_progression(
   honesty = FALSE,
   both.sided = TRUE,
   min.node.size = 25,
-  fast = FALSE,
+  fast = TRUE,
   FX = NULL,
   FY = NULL,
   QX = NULL,
@@ -30,11 +30,11 @@ llf_progression(
 
 \item{honesty}{A boolean of whether to use honest splitting or not. Default is FALSE.}
 
-\item{both.sided}{A boolean. Default value is \code{FALSE}, and currently this feature is only supported for a univariate predictor \eqn{X}. If \code{TRUE} then the marginal standarizations of \eqn{X} and \eqn{Y} are computed separately for upper data: \eqn{\{(X,Y) | X > median(X)\}} and lower data: \eqn{\{(X,Y) | X \leq median(X)\}}. The feature \code{both.sided = TRUE} is convenient when the upper and lower tails of \eqn{Y | X > median(X) } and \eqn{Y | X \leq median(X) } are not equivalent.}
+\item{both.sided}{A boolean. Default value is \code{TRUE}, and currently this feature is only supported for a univariate predictor \eqn{X}. If \code{TRUE} then the marginal standarizations of \eqn{X} and \eqn{Y} are computed separately for upper data: \eqn{\{(X,Y) | X > median(X)\}} and lower data: \eqn{\{(X,Y) | X \leq median(X)\}}. The feature \code{both.sided = TRUE} is convenient when the upper and lower tails of \eqn{Y | X > median(X) } and \eqn{Y | X \leq median(X) } are not equivalent.}
 
 \item{min.node.size}{An integer with the target for the minimum number of observation in each tree leaf. Default is 5.}
 
-\item{fast}{A boolean that when is set to false returns a conservative extrapolation. It computes a conservative response based on profile likelihood confidence intervals for the generalized Pareto distribution fit}
+\item{fast}{A boolean that when is set to false returns a conservative extrapolation. It computes a conservative response based on profile likelihood confidence intervals for the generalized Pareto distribution fit.}
 
 \item{FX}{A function with the cumulative distribution function (CDF) of the predictor X.}
 
@@ -58,11 +58,13 @@ This function calls the \code{\link[grf:ll_regression_forest]{grf::ll_regression
 }
 \examples{
 # Train a standard progression object
-n <- 50
+n <- 100
 p <- 2
 X <- matrix(rnorm(n * p), n, p)
 Y <- X[, 1] + rnorm(n)
-llf_progression_forest <- llf_progression(X, Y)
+plot(X[,1],Y)
+llf_progression_forest <- llf_progression(X, Y, both.sided = FALSE)
+res <- predict(llf_progression_forest,X)
 }
 \seealso{
 \code{\link[grf:ll_regression_forest]{grf::ll_regression_forest()}}

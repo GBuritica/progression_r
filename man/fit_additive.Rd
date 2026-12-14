@@ -9,7 +9,7 @@ fit_additive(
   Y,
   nb.iter = 1,
   method = "llf_progression",
-  q = 0.05,
+  q = 0.2,
   num.trees = 2000,
   honesty = FALSE,
   min.node.size = 25,
@@ -39,7 +39,7 @@ fit_additive(
 
 \item{min.node.size}{An integer with the target for the minimum number of observation in each tree leaf. Default is 5.}
 
-\item{both.sided}{A boolean. Default value is \code{FALSE}, and currently this feature is only supported for a univariate predictor \eqn{X}. If \code{TRUE} then the marginal standarizations of \eqn{X} and \eqn{Y} are computed separately for upper data: \eqn{\{(X,Y) | X > median(X)\}} and lower data: \eqn{\{(X,Y) | X \leq median(X)\}}. The feature \code{both.sided = TRUE} is convenient when the upper and lower tails of \eqn{Y | X > median(X) } and \eqn{Y | X \leq median(X) } are not equivalent.}
+\item{both.sided}{A boolean. Default value is \code{TRUE}, and currently this feature is only supported for a univariate predictor \eqn{X}. If \code{TRUE} then the marginal standarizations of \eqn{X} and \eqn{Y} are computed separately for upper data: \eqn{\{(X,Y) | X > median(X)\}} and lower data: \eqn{\{(X,Y) | X \leq median(X)\}}. The feature \code{both.sided = TRUE} is convenient when the upper and lower tails of \eqn{Y | X > median(X) } and \eqn{Y | X \leq median(X) } are not equivalent.}
 
 \item{plot}{Either \code{TRUE}or \code{FALSE}to decided whether the fitted regression functions should be plotted.}
 
@@ -67,12 +67,12 @@ Each function \eqn{f_i} is fitted separately based on the \code{method}selected.
 set.seed(28)
 n <- 500
 reg_fun  <- vector(mode = 'list', length = 2)
-reg_fun[[1]] <- function(x) (x^3)/3
+reg_fun[[1]] <- function(x) (x^2)/3
 reg_fun[[2]] <- function(x) x
 X <- matrix(rnorm(n * 2 ), n, 2)
 f_true <- function(x) reg_fun[[1]](x[, 1]) + reg_fun[[2]](x[, 2])
 Y <- f_true(X) + rnorm(n)
-f_hat <- fit_additive(X=X, Y=Y, method = "llf_progression")
+f_hat <- fit_additive(X=X, Y=Y, method = "llf_progression", nb.iter = 5, q = .3 , plot = TRUE)
 }
 \seealso{
 \code{\link[=llf_progression]{llf_progression()}}

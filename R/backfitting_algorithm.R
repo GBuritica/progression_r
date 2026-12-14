@@ -31,7 +31,7 @@
 #' X <- matrix(rnorm(n * 2 ), n, 2)
 #' f_true <- function(x) reg_fun[[1]](x[, 1]) + reg_fun[[2]](x[, 2])
 #' Y <- f_true(X) + rnorm(n)
-#' f_hat <- fit_additive(X=X, Y=Y, method = "llf_progression", nb.iter = 5, q = .3 , plot = T)
+#' f_hat <- fit_additive(X=X, Y=Y, method = "llf_progression", nb.iter = 5, q = .3 , plot = TRUE)
 fit_additive <- function(X, Y,
                          nb.iter = 1,
                          method = 'llf_progression',

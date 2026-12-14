@@ -19,6 +19,3 @@ Double with the empirical quantile loss
 \description{
 Computes the quantile loss function
 }
-\examples{
-#quantile_loss(y=2,y_pred=2,.5)
-}

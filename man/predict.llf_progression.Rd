@@ -40,7 +40,7 @@ Gets estimates of the conditional median of \eqn{Y} given \eqn{X} based on the t
 
 # set.seed(28)
 n <- 1000
-p <- 2
+p <- 1
 X <- matrix(rnorm(n * p), n, p)
 reg_fun <- function(x) x^3/3
 Y <- reg_fun(X[, 1]) + rnorm(n)

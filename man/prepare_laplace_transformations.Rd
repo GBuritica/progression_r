@@ -9,7 +9,8 @@ prepare_laplace_transformations(
   upper = NULL,
   fast = TRUE,
   cdf = NULL,
-  Qf = NULL
+  Qf = NULL,
+  p = 0.2
 )
 }
 \arguments{
@@ -22,6 +23,8 @@ prepare_laplace_transformations(
 \item{cdf}{A function containing the cumulative distribution function of the data or 'NULL' if this should be computed by the method.}
 
 \item{Qf}{A function with the quantile function of the data or 'NULL' if this function should be computed by the method.}
+
+\item{p}{A small probability indicating the proportion of data considered as extremes in the tails.}
 }
 \value{
 A list containing two functions
@@ -38,7 +41,7 @@ where \eqn{F_X} is the CDF of \eqn{X} and \eqn{Q_L} is the quantile function of 
 \examples{
 set.seed(28)
 data <- rt(1000, df = 2)
-transformations <- prepare_laplace_transformations(data)
+transformations <- prepare_laplace_transformations(data, p = 0.2)
 laplace_values <- transformations$data_to_laplace(data)
 reconstructed_data <- transformations$laplace_to_data(laplace_values)
 plot(data, laplace_values, main = "Data vs. Laplace Transformation")

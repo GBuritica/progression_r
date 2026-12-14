@@ -551,8 +551,6 @@ compute_ci <- function(p){
 #'
 #' @return Double with the empirical quantile loss
 #'
-#' @examples
-#' quantile_loss(y=2,y=2,.5)
 quantile_loss <- function(y, y_pred, tau = .5) {
   error <- y - y_pred
   return(mean((tau - (error < 0)) * error))
